@@ -1,7 +1,7 @@
 ---
 id: EDT-100
 title: Engineering Documentation and Transformation Architecture
-status: draft
+status: adopted
 lifecycle: proposed
 type: architecture
 owner: EDT
