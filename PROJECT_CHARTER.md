@@ -10,7 +10,7 @@ Catalyst-File-ID: urn:uuid:b0350d40-6bb9-44f8-9a4e-a61f99218587
 
 **Subtitle:** A Semantic Document Engineering Platform
 
-**Status:** Draft for EDT 1.0
+**Status:** Adopted for EDT 1.0
 
 ## Mission
 
