@@ -1,9 +1,11 @@
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .build import build_project
 from .check import check_project
+from .config import ConfigError
 from .doctor import doctor_project
 from .document_reports import generate_document_reports
 from .html import write_edom_html
@@ -46,6 +48,14 @@ def main() -> None:
     mem.add_argument("source")
     mem.add_argument("target")
     args = parser.parse_args()
+    try:
+        _run(args)
+    except ConfigError as error:
+        print(f"edt: {error}", file=sys.stderr)
+        raise SystemExit(2) from None
+
+
+def _run(args: argparse.Namespace) -> None:
     if args.command in (None, "build"):
         build_project()
     elif args.command == "check":

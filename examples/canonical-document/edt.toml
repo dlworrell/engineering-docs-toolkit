@@ -1,0 +1,11 @@
+schema_version = 1
+
+[project]
+title = "The length of a brace"
+language = "en"
+
+[validation]
+fail_on = "warning"
+
+[publish]
+formats = ["md", "html"]

@@ -1,0 +1,40 @@
+# Repository manifest (AES-003). Governance: dlworrell/Catylist.
+manifest_version: 1.0.0
+
+repository:
+  id: engineering-docs-toolkit
+  name: engineering-docs-toolkit
+  full_name: dlworrell/engineering-docs-toolkit
+  owner: dlworrell
+  class: shared-service
+  role: semantic-document-engineering-toolkit
+  ownership: project-owned
+  lifecycle: active
+  primary_branch: main
+  issue_tracker: https://github.com/dlworrell/engineering-docs-toolkit/issues
+
+documentation:
+  authority: local
+  roots:
+    - README.md
+    - docs
+    - examples
+
+governance:
+  authority_repository: dlworrell/Catylist
+  inventory_revision: 1
+  standards_repository: dlworrell/AES
+  managed_by: dlworrell/AEMS
+
+standards:
+  applicable:
+    - AES-002
+    - AES-003
+    - AES-BLD-001
+    - AES-DEV-001
+    - AES-SEC-001
+    - AES-SEC-003
+
+project_zero:
+  state: METADATA
+  accepted_deferrals: []

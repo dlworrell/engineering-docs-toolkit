@@ -7,21 +7,30 @@ Catalyst-File-ID: urn:uuid:3a4c993b-6215-4b40-9dcc-a2417a9f9178
 
 # Roadmap
 
-## 0.1.0 Foundation
+The [README](../README.md#project-status) says what is supported today and what is
+experimental.
 
-- CLI with init, build, and check commands.
-- book.yaml project configuration.
-- Markdown assembly into book.md and book.html.
-- First-pass MathML rendering.
+## 0.1.0 Foundation (in the code, not yet released)
+
+- CLI with init, import, build, check, report and doctor commands.
+- `edt.toml` project configuration, with `book.yaml` still read.
+- Canonical EDOM to Markdown, HTML and three reports: the supported output profile.
+- Markdown chapters to HTML.
 - Glossary and index summary generation.
 - Minimal accessibility checks.
-- CI tests and minimal example build.
+- CI tests, and one example with retained results.
+
+## Before 1.0
+
+- Displayed equations as MathML in HTML built from EDOM.
+- MathML with real structure instead of LaTeX text.
+- Links from resolved references to their targets.
+- One retained end-to-end result each for PDF import, DOCX and EPUB, or a decision to
+  leave them out of 1.0.
+- Incremental builds used by `edt build`.
 
 ## Later
 
-- Semantic MathML conversion.
-- OCR and PDF import pipeline.
-- EPUB accessibility metadata.
-- DOCX, EPUB, and PDF exporters.
-- Plugin architecture.
-- Translation memory.
+- PDF export.
+- Plugins from outside this repository.
+- Profile-driven semantics.
