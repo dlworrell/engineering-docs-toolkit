@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from dataclasses import asdict, dataclass
@@ -68,6 +69,15 @@ def _read_manifest_int(manifest: Path, key: str, default: int) -> int:
         return default
 
 
+def _project_path(root: Path, key: str, value: str) -> Path:
+    """Resolve a manifest path. Reports record it relative to the project, so it must be inside."""
+    path = root / value
+    # A link inside the project may point elsewhere, so compare the path as written.
+    if not Path(os.path.normpath(path)).is_relative_to(os.path.normpath(root)):
+        raise ValueError(f"{key} must be inside the project folder: {value}")
+    return path
+
+
 def load_project_import_config(root: Path, manifest: Path | None = None) -> ProjectImportConfig:
     manifest_path = manifest or root / "edt" / "project.yml"
     if not manifest_path.is_absolute():
@@ -84,10 +94,10 @@ def load_project_import_config(root: Path, manifest: Path | None = None) -> Proj
 
     return ProjectImportConfig(
         manifest=manifest_path,
-        source_pdf=root / source_value,
-        output_dir=root / edom_value,
-        report_dir=root / reports_value,
-        pages_dir=root / pages_value,
+        source_pdf=_project_path(root, "primary_pdf", source_value),
+        output_dir=_project_path(root, "edom", edom_value),
+        report_dir=_project_path(root, "reports", reports_value),
+        pages_dir=_project_path(root, "pages", pages_value),
         first_page=first_page,
         last_page=max(first_page, last_page),
         ocr_engine=ocr_engine,
