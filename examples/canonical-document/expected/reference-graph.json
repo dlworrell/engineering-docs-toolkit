@@ -1,0 +1,122 @@
+{
+  "summary": {
+    "nodes": 11,
+    "edges": 4,
+    "broken": 0,
+    "orphans": 0
+  },
+  "nodes": [
+    {
+      "node_id": "document",
+      "kind": "document",
+      "page": null,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "page-1",
+      "kind": "page",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "title-1",
+      "kind": "title",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "intro",
+      "kind": "paragraph",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [
+        "theorem-1",
+        "equation-1"
+      ],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "section-1",
+      "kind": "heading",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "definition-1",
+      "kind": "definition",
+      "page": 1,
+      "incoming": [
+        "theorem-1"
+      ],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "theorem-1",
+      "kind": "theorem",
+      "page": 1,
+      "incoming": [
+        "intro"
+      ],
+      "outgoing": [
+        "definition-1",
+        "equation-1"
+      ],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "proof-1",
+      "kind": "proof",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "equation-1",
+      "kind": "equation",
+      "page": 1,
+      "incoming": [
+        "intro",
+        "theorem-1"
+      ],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "section-2",
+      "kind": "heading",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    },
+    {
+      "node_id": "example-1",
+      "kind": "example",
+      "page": 1,
+      "incoming": [],
+      "outgoing": [],
+      "broken": [],
+      "orphan": false
+    }
+  ]
+}

@@ -4,6 +4,15 @@ This changelog records project-level engineering milestones for Engineering Docs
 
 ## Unreleased
 
+### Fixed
+
+- A normal (non-editable) install now includes `edt.plugins`. Before, it silently ran an older copy of the glossary and index plugins. That copy, `edt/plugins.py`, is removed.
+- An invalid `edt.toml` now stops with a one-line message and exit code 2 instead of a traceback.
+
+### Added
+
+- `examples/canonical-document`: the supported output profile, with retained results and digests.
+
 ### Security
 
 - EDT-001: HTML output no longer passes through a literal `<math>` element found in document text. MathML is generated only from `$...$` and `$$...$$` delimiters, and all other text is escaped.

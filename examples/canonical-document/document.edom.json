@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "root": {
+    "id": "document",
+    "kind": "document",
+    "text": "",
+    "metadata": {},
+    "source_regions": [],
+    "children": [
+      {
+        "id": "page-1",
+        "kind": "page",
+        "text": "",
+        "metadata": {},
+        "source_regions": [
+          {
+            "source_id": "authored",
+            "page": 1
+          }
+        ],
+        "children": [
+          {
+            "id": "title-1",
+            "kind": "title",
+            "text": "The length of a brace",
+            "metadata": {},
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "intro",
+            "kind": "paragraph",
+            "text": "A brace joins the ends of a post and a beam that meet at a right angle. Its length follows from Theorem 1 and Equation (1).",
+            "metadata": {
+              "references": [
+                "theorem-1",
+                "equation-1"
+              ]
+            },
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "section-1",
+            "kind": "heading",
+            "text": "Definition and result",
+            "metadata": {
+              "level": 2
+            },
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "definition-1",
+            "kind": "definition",
+            "text": "The brace is the straight line from the free end of the post to the free end of the beam.",
+            "metadata": {
+              "number": "1"
+            },
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "theorem-1",
+            "kind": "theorem",
+            "text": "If the post has length $a$ and the beam has length $b$, the brace has length $c$, where $c$ is given by Equation (1).",
+            "metadata": {
+              "references": [
+                "definition-1",
+                "equation-1"
+              ],
+              "number": "1"
+            },
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "proof-1",
+            "kind": "proof",
+            "text": "The post, the beam and the brace form a right triangle with the brace as its longest side. The Pythagorean theorem gives the result.",
+            "metadata": {},
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "equation-1",
+            "kind": "equation",
+            "text": "c^2 = a^2 + b^2",
+            "metadata": {
+              "equation_number": "1"
+            },
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "section-2",
+            "kind": "heading",
+            "text": "Worked example",
+            "metadata": {
+              "level": 2
+            },
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          },
+          {
+            "id": "example-1",
+            "kind": "example",
+            "text": "For a post of 3 m and a beam of 4 m, the brace is 5 m long. The builder’s “3–4–5” rule is the same fact.",
+            "metadata": {},
+            "source_regions": [
+              {
+                "source_id": "authored",
+                "page": 1
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

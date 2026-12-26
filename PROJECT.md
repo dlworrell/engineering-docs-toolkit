@@ -127,7 +127,7 @@ Status: planned / early.
 | Advanced mathematical intelligence | 20% |
 | Overall EDT | 75-80% |
 
-These estimates describe engineering maturity, not a promise that every edge case has been implemented.
+These estimates describe engineering maturity, not a promise that every edge case has been implemented. What is supported, with evidence, is in the [README's status table](README.md#project-status); where the two differ, the README wins.
 
 ## Roadmap
 
