@@ -9,4 +9,4 @@ license = "Apache-2.0"
 edt = "edt.cli:main"
 
 [tool.setuptools]
-packages = ["edt"]
+packages = ["edt", "edt.plugins"]

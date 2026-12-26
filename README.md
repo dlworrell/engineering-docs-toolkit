@@ -21,9 +21,20 @@ The project charter defines the mission, scope, principles, and relationship to 
 
 ## Current Release Target
 
+**Package version:** 0.1.0. No release has been published yet.  
 **Target:** EDT 1.0.0  
-**Current phase:** Documentation Synchronization  
-**Core engineering status:** Feature-complete for the 1.0 validation and publishing foundation
+**Current phase:** Documentation Synchronization
+
+### Supported output profile
+
+One path is supported end to end: **canonical EDOM in; Markdown, HTML and the
+validation, reference and quality reports out**. It needs Python 3.11 or later and no
+other program. [examples/canonical-document](examples/canonical-document/README.md)
+has the input, the retained results with their digests, the commands to run it again,
+and its known limits. A test rebuilds it on every pull request.
+
+Everything else below exists in the code and has unit tests, but no retained
+end-to-end result. Treat it as experimental.
 
 ## Implemented Capabilities
 
@@ -102,21 +113,18 @@ EDT is the reusable document engine. Book-specific repositories should hold sour
 
 | Area | Status |
 | --- | --- |
-| Core infrastructure | Stable |
-| EDOM | Complete for 1.0 |
-| OCR framework | Complete v1 |
-| Layout analysis | Complete v1 |
-| Semantic recognition | Mature |
-| Validation | Frozen for 1.0 except bug fixes |
-| Reference graph | Complete v1 |
-| Quality reports | Complete v1 |
-| HTML export | Complete v1 |
-| Markdown export | Complete v1 |
-| EPUB export | Complete v1 |
-| Translation memory / TMX | Complete v1 |
-| Documentation | In progress |
-| Profile-driven semantics | Planned for post-1.0 |
-| Advanced mathematical intelligence | Planned for post-1.0 |
+| EDOM, validation, reference graph, quality reports | Supported, by the profile above |
+| Markdown and HTML export from EDOM | Supported, by the profile above |
+| Markdown chapters to HTML | Built in CI from [examples/minimal-book](examples/minimal-book); no EDOM reports |
+| DOCX and EPUB export | Experimental. Needs Pandoc, and the build fails if it is missing |
+| PDF import and OCR | Experimental. Needs `pdftoppm`, and `tesseract` for OCR |
+| Layout analysis and semantic recognition | Experimental. Unit tests only |
+| Translation memory and TMX | Experimental. Library functions; the CLI only adds terms |
+| Incremental builds | Experimental. Library functions; `edt build` always rebuilds everything |
+| PDF export | Not implemented |
+| Profile-driven semantics, advanced mathematics | Planned for after 1.0 |
+
+The [roadmap](docs/roadmap.md) lists what comes next.
 
 ## Getting Started
 

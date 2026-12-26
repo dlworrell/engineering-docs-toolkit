@@ -31,7 +31,9 @@ def resolve_page_image_path(output_dir: Path, page_number: int, suffix: str = ".
 
 
 def pdftoppm_args(pdf_path: Path, output_prefix: Path, first_page: int, last_page: int, dpi: int = 300) -> list[str]:
-    return ["pdftoppm", "-r", str(dpi), "-png", "-f", str(first_page), "-l", str(last_page), str(pdf_path), str(output_prefix)]
+    # Greyscale: the page images are only read by OCR, and Tesseract skips text on a
+    # strong colour such as a yellow warning box.
+    return ["pdftoppm", "-r", str(dpi), "-gray", "-png", "-f", str(first_page), "-l", str(last_page), str(pdf_path), str(output_prefix)]
 
 
 def extract_pdf_pages(pdf_path: Path, output_dir: Path, first_page: int, last_page: int, dpi: int = 300) -> list[PdfPageImage]:
