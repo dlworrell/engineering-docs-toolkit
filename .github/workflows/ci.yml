@@ -23,6 +23,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      # Without these, the test that reads a real PDF page is skipped.
+      - name: Install the PDF renderer and OCR engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr
+
       - name: Install EDT
         run: |
           python -m pip install --upgrade pip

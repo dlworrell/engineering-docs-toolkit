@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -44,8 +45,18 @@ def test_project_import_hashes_existing_source(tmp_path):
     result = import_project(tmp_path)
 
     assert result.source_exists is True
-    assert result.fingerprint != "missing"
-    assert (tmp_path / "output" / "import" / "edom" / "import-notes.md").exists()
+    digest = hashlib.sha256(b"fake pdf content").hexdigest()
+    assert result.fingerprint == digest
+    report = json.loads(result.report_path.read_text(encoding="utf-8"))
+    assert report["sha256"] == digest
+    checksums = (source.parent / "SHA256SUMS").read_text(encoding="utf-8")
+    assert checksums == f"{digest}  herkules-manual.pdf\n"
+    assert digest in (source.parent / "provenance.md").read_text(encoding="utf-8")
+    notes = (tmp_path / "output" / "import" / "edom" / "import-notes.md").read_text(encoding="utf-8")
+    assert notes == (
+        "# PDF Import Notes\n\nSource: source/original/herkules-manual.pdf\n"
+        f"SHA-256: {digest}\n"
+    )
     page_manifest = json.loads((tmp_path / "pages" / "0001" / "manifest.json").read_text(encoding="utf-8"))
     assert page_manifest["status"] == "initialized"
     assert page_manifest["image_status"] == "skipped_not_pdf"
