@@ -476,7 +476,7 @@ def import_project(root: Path | None = None, manifest: Path | None = None) -> Pr
     config.output_dir.mkdir(parents=True, exist_ok=True)
 
     source_exists = config.source_pdf.exists()
-    fingerprint = hash_file(config.source_pdf) if source_exists else "missing"
+    fingerprint = hash_file(config.source_pdf, "sha256") if source_exists else "missing"
 
     write_source_provenance(root, config.source_pdf, fingerprint)
     pages = initialize_page_artifacts(root, config, fingerprint, source_exists)
@@ -489,7 +489,11 @@ def import_project(root: Path | None = None, manifest: Path | None = None) -> Pr
     canonical_document_edom = assemble_canonical_document_edom(root, config)
 
     if source_exists:
-        import_pdf(config.source_pdf, config.output_dir)
+        import_pdf(
+            config.source_pdf,
+            config.output_dir,
+            source_label=str(config.source_pdf.relative_to(root)),
+        )
 
     report = {
         "manifest": str(config.manifest.relative_to(root)),
