@@ -8,6 +8,7 @@ This changelog records project-level engineering milestones for Engineering Docs
 
 - A normal (non-editable) install now includes `edt.plugins`. Before, it silently ran an older copy of the glossary and index plugins. That copy, `edt/plugins.py`, is removed.
 - An invalid `edt.toml` now stops with a one-line message and exit code 2 instead of a traceback.
+- OCR no longer loses text printed on a strong colour. Tesseract skipped yellow warning boxes without a message, so an import could drop warnings and torque values. Pages are now rendered in greyscale.
 - A PDF import now records a real SHA-256 digest. It wrote a BLAKE2b digest into `SHA256SUMS`, `provenance.md` and the import report under the name SHA-256, so `sha256sum --check` failed. Reports kept from earlier imports hold the wrong value.
 - `import-notes.md` from a project import names the source by its path in the project, not by the folder of the machine that ran it.
 
