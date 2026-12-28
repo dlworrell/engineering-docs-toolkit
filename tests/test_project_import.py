@@ -2,6 +2,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from edt.ocr_model import OcrBlock, OcrPage
 from edt.pdf_pages import PdfPageImage
 from edt.project_import import import_project, load_project_import_config
@@ -258,3 +260,23 @@ def test_load_project_import_config_uses_manifest_values(tmp_path):
     assert config.last_page == 6
     assert config.ocr_engine == "tesseract"
     assert config.ocr_language == "swe"
+
+
+@pytest.mark.parametrize("key", ["primary_pdf", "edom", "reports", "pages"])
+@pytest.mark.parametrize("value", ["../elsewhere", "/elsewhere/book.pdf"])
+def test_paths_outside_the_project_are_refused_with_the_setting_named(tmp_path, key, value):
+    manifest = tmp_path / "project.yml"
+    manifest.write_text(f"{key}: {value}\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=f"{key} must be inside the project folder"):
+        load_project_import_config(tmp_path, manifest)
+
+
+def test_a_link_inside_the_project_to_a_source_elsewhere_is_accepted(tmp_path):
+    root = tmp_path / "project"
+    root.mkdir()
+    (tmp_path / "book.pdf").write_bytes(b"%PDF-1.4")
+    (root / "book.pdf").symlink_to(tmp_path / "book.pdf")
+    (root / "project.yml").write_text("primary_pdf: book.pdf\n", encoding="utf-8")
+
+    assert load_project_import_config(root, root / "project.yml").source_pdf == root / "book.pdf"
