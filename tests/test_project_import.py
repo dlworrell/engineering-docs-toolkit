@@ -280,3 +280,53 @@ def test_a_link_inside_the_project_to_a_source_elsewhere_is_accepted(tmp_path):
     (root / "project.yml").write_text("primary_pdf: book.pdf\n", encoding="utf-8")
 
     assert load_project_import_config(root, root / "project.yml").source_pdf == root / "book.pdf"
+
+
+@pytest.mark.parametrize("key", ["primary_pdf", "edom", "reports", "pages"])
+def test_relative_root_rejects_paths_outside_project(tmp_path, monkeypatch, key):
+    monkeypatch.chdir(tmp_path)
+    manifest = tmp_path / "project.yml"
+    manifest.write_text(f"{key}: ../elsewhere\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=f"{key} must be inside the project folder"):
+        load_project_import_config(Path("."), manifest)
+
+
+def test_relative_root_locates_default_manifest_and_imports(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    root = Path("project")
+    (root / "edt").mkdir(parents=True)
+    (root / "edt" / "project.yml").write_text("pages: custom-pages\n", encoding="utf-8")
+
+    result = import_project(root)
+
+    assert result.config.manifest == tmp_path / root / "edt" / "project.yml"
+    assert result.config.pages_dir == tmp_path / root / "custom-pages"
+    assert result.report_path.is_file()
+
+
+@pytest.mark.parametrize("key", ["edom", "reports", "pages"])
+def test_manifest_output_directories_remain_inside_project(tmp_path, key):
+    root = tmp_path / "project"
+    root.mkdir()
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    (root / "linked").symlink_to(outside, target_is_directory=True)
+    manifest = root / "project.yml"
+    manifest.write_text(f"{key}: linked\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=f"{key} must be inside the project folder"):
+        load_project_import_config(root, manifest)
+
+
+def test_source_provenance_parent_remains_inside_project(tmp_path):
+    root = tmp_path / "project"
+    root.mkdir()
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    (root / "linked").symlink_to(outside, target_is_directory=True)
+    manifest = root / "project.yml"
+    manifest.write_text("primary_pdf: linked/book.pdf\n", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="primary_pdf must be inside the project folder"):
+        load_project_import_config(root, manifest)

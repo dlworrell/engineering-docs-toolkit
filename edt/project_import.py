@@ -70,15 +70,20 @@ def _read_manifest_int(manifest: Path, key: str, default: int) -> int:
 
 
 def _project_path(root: Path, key: str, value: str) -> Path:
-    """Resolve a manifest path. Reports record it relative to the project, so it must be inside."""
-    path = root / value
-    # A link inside the project may point elsewhere, so compare the path as written.
-    if not Path(os.path.normpath(path)).is_relative_to(os.path.normpath(root)):
+    """Return a normalized project path, confining manifest-selected write locations."""
+    path = Path(os.path.abspath(root / value))
+    if not path.is_relative_to(root):
+        raise ValueError(f"{key} must be inside the project folder: {value}")
+    # Permit a source PDF file symlink, but its provenance directory and all
+    # selected output directories must stay inside the resolved project root.
+    write_location = path.parent if key == "primary_pdf" else path
+    if not write_location.resolve().is_relative_to(root.resolve()):
         raise ValueError(f"{key} must be inside the project folder: {value}")
     return path
 
 
 def load_project_import_config(root: Path, manifest: Path | None = None) -> ProjectImportConfig:
+    root = Path(os.path.abspath(root))
     manifest_path = manifest or root / "edt" / "project.yml"
     if not manifest_path.is_absolute():
         manifest_path = root / manifest_path
@@ -480,7 +485,7 @@ def assemble_canonical_document_edom(root: Path, config: ProjectImportConfig) ->
 
 
 def import_project(root: Path | None = None, manifest: Path | None = None) -> ProjectImportResult:
-    root = root or Path.cwd()
+    root = Path(os.path.abspath(root or Path.cwd()))
     config = load_project_import_config(root, manifest)
     config.report_dir.mkdir(parents=True, exist_ok=True)
     config.output_dir.mkdir(parents=True, exist_ok=True)

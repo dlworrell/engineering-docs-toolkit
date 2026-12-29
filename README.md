@@ -141,6 +141,12 @@ python -m pip install -e .
 ```
 
 Then use the EDT CLI from the repository root or an EDT project workspace.
+For PDF project imports, the `primary_pdf`, `edom`, `reports` and `pages`
+paths in `edt/project.yml` are relative to the project or absolute within
+it; paths outside the project are refused. A source PDF file symlink may
+refer to an external source, but its provenance directory and the three
+manifest-selected output directories must resolve inside the project.
+Relative project roots are normalized before locating the manifest.
 
 ## Development Expectations
 
